@@ -12,6 +12,7 @@ deterministic evaluation stack, a published dataset, and one sharp result:
 | **Adapter** | [`ree2raz/qwen3-4b-finval-lora`](https://huggingface.co/ree2raz/qwen3-4b-finval-lora) — Qwen3-4B LoRA, distilled from verified trajectories |
 | **Headline writeup** | [`CASE_STUDY.md`](CASE_STUDY.md) — 12 sections, every number measured |
 | **What I learned** | [`LEARNINGS.md`](LEARNINGS.md) — 17 findings + 11 process lessons |
+| **Session memory** | [`SESSION_MEMORY.md`](SESSION_MEMORY.md) — where everything lives, all 16 failures + fixes, numbers, how to resume |
 
 ---
 
