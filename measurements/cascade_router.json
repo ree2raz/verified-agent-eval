@@ -1,0 +1,66 @@
+{
+  "tier1_only": {
+    "mode": "tier1_only",
+    "fast_tier_adapter": "finval-lora",
+    "errors": 0,
+    "load_s": 86.0,
+    "episodes": 68,
+    "passed": 30,
+    "pass_at_1": 0.4412,
+    "pass_at_k": 0.7059,
+    "turns": 459,
+    "fast_tier_only_rate": 0.7168,
+    "escalation_rate": 0.0,
+    "fast_turn_p50_ms": 550.4,
+    "fast_turn_p95_ms": 1006.0,
+    "escalated_turn_p50_ms": null,
+    "gate_violations": {
+      "grounding_claim_without_tool": 46,
+      "prosody_length": 37,
+      "dialogue_repeat": 35,
+      "prosody_symbols": 28,
+      "grounding_balance": 16
+    },
+    "escalation_reasons": {},
+    "eval_s": 276.5,
+    "total_usd": 0.225,
+    "usd_per_1k_verified": 7.515
+  },
+  "self_healing_cascade": {
+    "mode": "cascade",
+    "fast_tier_adapter": "finval-lora",
+    "errors": 0,
+    "load_s": 197.7,
+    "episodes": 68,
+    "passed": 31,
+    "pass_at_1": 0.4559,
+    "pass_at_k": 0.7059,
+    "turns": 467,
+    "fast_tier_only_rate": 0.7752,
+    "escalation_rate": 0.2248,
+    "fast_turn_p50_ms": 569.5,
+    "fast_turn_p95_ms": 1093.7,
+    "escalated_turn_p50_ms": 971.1,
+    "gate_violations": {
+      "grounding_claim_without_tool": 52,
+      "prosody_length": 30,
+      "dialogue_repeat": 24,
+      "grounding_balance": 15,
+      "prosody_symbols": 12,
+      "schema_bad_action": 1,
+      "schema_bad_tool_calls": 1
+    },
+    "escalation_reasons": {
+      "grounding_claim_without_tool": 52,
+      "prosody_length": 30,
+      "dialogue_repeat": 24,
+      "grounding_balance": 15,
+      "prosody_symbols": 12,
+      "schema_bad_action": 1,
+      "schema_bad_tool_calls": 1
+    },
+    "eval_s": 414.3,
+    "total_usd": 0.381,
+    "usd_per_1k_verified": 12.28
+  }
+}

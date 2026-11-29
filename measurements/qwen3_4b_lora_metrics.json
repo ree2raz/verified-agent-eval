@@ -1,0 +1,11 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "lora_r": 16,
+  "train_examples": 685,
+  "eval_examples": 37,
+  "epochs": 3,
+  "train_loss": 0.4325,
+  "eval_loss": 0.045,
+  "elapsed_s": 200.5,
+  "adapter_vol_dir": "/vol/adapters/qwen3-4b-finval-lora"
+}

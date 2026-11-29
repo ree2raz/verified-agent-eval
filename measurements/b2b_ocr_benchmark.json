@@ -1,0 +1,29 @@
+{
+  "num_docs": 24,
+  "models": {
+    "Qwen/Qwen2.5-VL-7B-Instruct": {
+      "load_s": 93.6,
+      "json_valid_rate": 1.0,
+      "arithmetic_consistent_rate": 0.917,
+      "exact_doc_accuracy": 0.792,
+      "by_degradation": {
+        "clean": 1.0,
+        "skew_noise": 0.75,
+        "blur_scan": 0.625
+      },
+      "avg_latency_s": 6.412
+    },
+    "Qwen/Qwen2.5-VL-3B-Instruct": {
+      "load_s": 46.5,
+      "json_valid_rate": 1.0,
+      "arithmetic_consistent_rate": 0.875,
+      "exact_doc_accuracy": 0.542,
+      "by_degradation": {
+        "clean": 0.0,
+        "skew_noise": 0.875,
+        "blur_scan": 0.75
+      },
+      "avg_latency_s": 7.592
+    }
+  }
+}

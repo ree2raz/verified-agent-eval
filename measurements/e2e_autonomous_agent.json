@@ -1,0 +1,51 @@
+{
+  "pipeline": "messy_scan -> vision_ocr -> modal_sandbox -> rbac_mcp",
+  "stages": [
+    {
+      "stage": "1_vision_ocr",
+      "model": "Qwen2.5-VL-3B-Instruct",
+      "gpu": "L4",
+      "s": 539.02,
+      "json_valid": true
+    },
+    {
+      "stage": "2_sandbox_verifier",
+      "sandbox_boot_s": 0.175,
+      "rc": 0,
+      "s": 0.55,
+      "decision": "ESCALATE_REVIEW"
+    },
+    {
+      "stage": "3_rbac_mcp_commit",
+      "s": 0.001,
+      "commit_ok": true,
+      "decision": "ESCALATE_VARIANCE",
+      "rbac_blocks_agent_audit": true
+    }
+  ],
+  "total_s": 539.62,
+  "audit_log_entries": 2,
+  "verifier": {
+    "arith_ok": true,
+    "lines_ok": true,
+    "variance_usd": 89.31,
+    "po_number": "PO-1001",
+    "decision": "ESCALATE_REVIEW",
+    "normalized": {
+      "subtotal": 1082.5,
+      "tax": 89.31,
+      "total": 1171.81
+    },
+    "raw_types": {
+      "subtotal": "str",
+      "tax": "str",
+      "total": "str"
+    }
+  },
+  "mcp_result": {
+    "ok": true,
+    "decision": "ESCALATE_VARIANCE",
+    "invoice_number": "INV-2087",
+    "variance_usd": 89.31
+  }
+}

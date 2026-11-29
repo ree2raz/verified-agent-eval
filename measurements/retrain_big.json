@@ -1,0 +1,36 @@
+{
+  "train": {
+    "examples": 6174,
+    "train": 5865,
+    "eval": 309,
+    "train_loss": 0.1711,
+    "eval_loss": 0.0805,
+    "elapsed_s": 2172.7
+  },
+  "eval": {
+    "base": {
+      "adapter": "base",
+      "adapter_found": false,
+      "episodes": 34,
+      "passed": 4,
+      "pass_at_1": 0.1176,
+      "parse_failures": 19
+    },
+    "sft_small_corpus": {
+      "adapter": "sft_small",
+      "adapter_found": true,
+      "episodes": 34,
+      "passed": 16,
+      "pass_at_1": 0.4706,
+      "parse_failures": 1
+    },
+    "sft_big_corpus": {
+      "adapter": "sft_big",
+      "adapter_found": true,
+      "episodes": 34,
+      "passed": 14,
+      "pass_at_1": 0.4118,
+      "parse_failures": 0
+    }
+  }
+}

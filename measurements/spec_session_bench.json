@@ -1,0 +1,93 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "gpu": "L40S",
+  "results": {
+    "baseline": {
+      "speculative": false,
+      "engine_init_s": 77.8,
+      "turns_per_session": 4,
+      "levels": {
+        "1": {
+          "sessions": 1,
+          "turns": 4,
+          "wall_s": 0.604,
+          "out_tok_s": 72.8,
+          "turn_p50_ms": 138.5,
+          "turn_p95_ms": 138.5,
+          "ms_per_session_turn": 151.1
+        },
+        "8": {
+          "sessions": 8,
+          "turns": 32,
+          "wall_s": 0.926,
+          "out_tok_s": 457.9,
+          "turn_p50_ms": 293.1,
+          "turn_p95_ms": 379.1,
+          "ms_per_session_turn": 28.9
+        },
+        "32": {
+          "sessions": 32,
+          "turns": 128,
+          "wall_s": 1.253,
+          "out_tok_s": 1366.2,
+          "turn_p50_ms": 374.7,
+          "turn_p95_ms": 476.4,
+          "ms_per_session_turn": 9.8
+        },
+        "64": {
+          "sessions": 64,
+          "turns": 256,
+          "wall_s": 1.694,
+          "out_tok_s": 2133.0,
+          "turn_p50_ms": 490.0,
+          "turn_p95_ms": 615.8,
+          "ms_per_session_turn": 6.6
+        }
+      }
+    },
+    "speculative_ngram": {
+      "speculative": true,
+      "engine_init_s": 44.9,
+      "turns_per_session": 4,
+      "levels": {
+        "1": {
+          "sessions": 1,
+          "turns": 4,
+          "wall_s": 0.611,
+          "out_tok_s": 72.0,
+          "turn_p50_ms": 130.9,
+          "turn_p95_ms": 130.9,
+          "ms_per_session_turn": 152.8
+        },
+        "8": {
+          "sessions": 8,
+          "turns": 32,
+          "wall_s": 0.968,
+          "out_tok_s": 398.6,
+          "turn_p50_ms": 335.1,
+          "turn_p95_ms": 349.0,
+          "ms_per_session_turn": 30.3
+        },
+        "32": {
+          "sessions": 32,
+          "turns": 128,
+          "wall_s": 1.434,
+          "out_tok_s": 1134.2,
+          "turn_p50_ms": 476.9,
+          "turn_p95_ms": 488.2,
+          "ms_per_session_turn": 11.2
+        },
+        "64": {
+          "sessions": 64,
+          "turns": 256,
+          "wall_s": 2.154,
+          "out_tok_s": 1685.8,
+          "turn_p50_ms": 682.1,
+          "turn_p95_ms": 731.0,
+          "ms_per_session_turn": 8.4
+        }
+      }
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,50 @@
+{
+  "utterances": 8,
+  "models": {
+    "openai/whisper-large-v3-turbo": {
+      "load_s": 3.9,
+      "clean": {
+        "avg_wer": 0.3411,
+        "avg_latency_ms": 394.9,
+        "p95_latency_ms": 366.0,
+        "rtfx": 14.5
+      },
+      "pstn_8k_12db": {
+        "avg_wer": 0.3227,
+        "avg_latency_ms": 332.2,
+        "p95_latency_ms": 346.5,
+        "rtfx": 17.2
+      }
+    },
+    "openai/whisper-small.en": {
+      "load_s": 13.2,
+      "clean": {
+        "avg_wer": 0.3475,
+        "avg_latency_ms": 413.5,
+        "p95_latency_ms": 450.1,
+        "rtfx": 13.8
+      },
+      "pstn_8k_12db": {
+        "avg_wer": 0.3499,
+        "avg_latency_ms": 401.1,
+        "p95_latency_ms": 444.8,
+        "rtfx": 14.3
+      }
+    },
+    "distil-whisper/distil-large-v3": {
+      "load_s": 17.6,
+      "clean": {
+        "avg_wer": 0.3541,
+        "avg_latency_ms": 213.9,
+        "p95_latency_ms": 223.7,
+        "rtfx": 26.8
+      },
+      "pstn_8k_12db": {
+        "avg_wer": 0.3534,
+        "avg_latency_ms": 211.4,
+        "p95_latency_ms": 224.3,
+        "rtfx": 27.1
+      }
+    }
+  }
+}

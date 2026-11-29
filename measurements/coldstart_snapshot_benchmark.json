@@ -1,0 +1,20 @@
+{
+  "fast_boot_eager": {
+    "model": "Qwen/Qwen3-4B",
+    "gpu": "L40S",
+    "enforce_eager": true,
+    "engine_init_s": 46.23,
+    "single_req_s": 0.304,
+    "burst_32_req_s": 0.392,
+    "burst_32_out_tps": 1517.9
+  },
+  "compiled_cuda_graphs": {
+    "model": "Qwen/Qwen3-4B",
+    "gpu": "L40S",
+    "enforce_eager": false,
+    "engine_init_s": 75.23,
+    "single_req_s": 0.227,
+    "burst_32_req_s": 0.344,
+    "burst_32_out_tps": 1720.9
+  }
+}

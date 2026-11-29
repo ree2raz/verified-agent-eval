@@ -1,0 +1,179 @@
+{
+  "raw_jsonrpc": {
+    "initialize": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "b2b-fde-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    },
+    "tools_list": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "name": "reconcile_invoice",
+            "description": "3-way PO/invoice reconciliation with deterministic subtotal+tax=total check.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "po_number": {
+                  "type": "string"
+                },
+                "invoice_number": {
+                  "type": "string"
+                },
+                "subtotal": {
+                  "type": "number"
+                },
+                "tax": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "role": {
+                  "type": "string",
+                  "default": "agent"
+                }
+              },
+              "required": [
+                "po_number",
+                "invoice_number",
+                "subtotal",
+                "tax",
+                "total"
+              ]
+            }
+          },
+          {
+            "name": "book_appointment",
+            "description": "Book a conflict-checked appointment slot for a client.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "client_name": {
+                  "type": "string"
+                },
+                "provider_id": {
+                  "type": "string"
+                },
+                "slot_iso": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "default": "agent"
+                }
+              },
+              "required": [
+                "client_name",
+                "provider_id",
+                "slot_iso"
+              ]
+            }
+          },
+          {
+            "name": "qualify_crm_lead",
+            "description": "Deterministically score a B2B lead (BANT) and assign AE routing tier.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "budget_usd": {
+                  "type": "number"
+                },
+                "timeline_months": {
+                  "type": "integer"
+                },
+                "role": {
+                  "type": "string",
+                  "default": "agent"
+                }
+              },
+              "required": [
+                "email",
+                "company",
+                "budget_usd",
+                "timeline_months"
+              ]
+            }
+          },
+          {
+            "name": "query_audit_log",
+            "description": "Admin/finance-only RBAC-gated query of tool execution audit logs.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "limit": {
+                  "type": "integer",
+                  "default": 20
+                },
+                "role": {
+                  "type": "string",
+                  "default": "agent"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tools_call_ok": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\": true, \"decision\": \"ESCALATE_VARIANCE\", \"invoice_number\": \"INV-2087\", \"variance_usd\": 89.31}"
+          }
+        ]
+      }
+    },
+    "tools_call_rbac": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\": false, \"error\": \"RBAC_DENIED\", \"role\": \"agent\", \"tool\": \"query_audit_log\"}"
+          }
+        ]
+      }
+    },
+    "unknown_method": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "error": {
+        "code": -32601,
+        "message": "Method not found: totally/bogus"
+      }
+    }
+  },
+  "mcp_sdk": {
+    "skipped": "`mcp` package not installed"
+  },
+  "checks": {
+    "initialize_ok": true,
+    "tools_listed": true,
+    "tool_call_ok": true,
+    "rbac_denied": true,
+    "unknown_method_error": true
+  },
+  "all_passed": true
+}

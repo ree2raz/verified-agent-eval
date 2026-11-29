@@ -1,0 +1,20 @@
+{
+  "dpo": {
+    "status": "ok",
+    "pairs": 1200,
+    "train_loss": 0.1466,
+    "elapsed_s": 307.3
+  },
+  "grpo": {
+    "status": "ok",
+    "prompts": 400,
+    "base_adapter": "dpo",
+    "train_loss": -0.025,
+    "elapsed_s": 527.1
+  },
+  "adapters_present": {
+    "sft": true,
+    "dpo": true,
+    "grpo": true
+  }
+}

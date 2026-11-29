@@ -1,0 +1,61 @@
+{
+  "prompt_contract": "training-time (system + tool whitelist + conversation + INSTRUCTION + ASSISTANT JSON)",
+  "gpu": "L40S",
+  "trials": 4,
+  "stages_evaluated": [
+    "base",
+    "sft",
+    "sft_dpo",
+    "sft_dpo_grpo"
+  ],
+  "results": {
+    "base": {
+      "adapter": "base",
+      "adapter_found": false,
+      "episodes": 68,
+      "passed": 5,
+      "pass_at_1": 0.0735,
+      "pass_at_k": 0.1176,
+      "pass_pow_k": 0.0588,
+      "parse_failures": 46,
+      "eval_s": 343.3,
+      "usd_per_1k_verified": 42.725
+    },
+    "sft": {
+      "adapter": "sft",
+      "adapter_found": true,
+      "episodes": 68,
+      "passed": 32,
+      "pass_at_1": 0.4706,
+      "pass_at_k": 0.7647,
+      "pass_pow_k": 0.2353,
+      "parse_failures": 3,
+      "eval_s": 264.5,
+      "usd_per_1k_verified": 5.143
+    },
+    "sft_dpo": {
+      "adapter": "sft_dpo",
+      "adapter_found": true,
+      "episodes": 68,
+      "passed": 26,
+      "pass_at_1": 0.3824,
+      "pass_at_k": 0.5882,
+      "pass_pow_k": 0.2353,
+      "parse_failures": 18,
+      "eval_s": 292.3,
+      "usd_per_1k_verified": 6.996
+    },
+    "sft_dpo_grpo": {
+      "adapter": "sft_dpo_grpo",
+      "adapter_found": true,
+      "episodes": 68,
+      "passed": 30,
+      "pass_at_1": 0.4412,
+      "pass_at_k": 0.7059,
+      "pass_pow_k": 0.1765,
+      "parse_failures": 24,
+      "eval_s": 307.7,
+      "usd_per_1k_verified": 6.382
+    }
+  }
+}

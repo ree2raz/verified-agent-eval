@@ -1,0 +1,43 @@
+{
+  "trials": 2,
+  "lora": "finval-sft",
+  "configs": {
+    "bf16": {
+      "model": "Qwen/Qwen3-4B",
+      "quantization": null,
+      "engine_init_s": 101.7,
+      "episodes": 34,
+      "passed": 19,
+      "pass_at_1": 0.5588,
+      "parse_failures": 33,
+      "turn_p50_ms": 652.2,
+      "turn_p95_ms": 1092.2,
+      "usd_per_1k_verified": 8.816
+    },
+    "fp8": {
+      "model": "Qwen/Qwen3-4B",
+      "quantization": "fp8",
+      "engine_init_s": 106.3,
+      "episodes": 34,
+      "passed": 12,
+      "pass_at_1": 0.3529,
+      "parse_failures": 34,
+      "turn_p50_ms": 467.9,
+      "turn_p95_ms": 874.6,
+      "usd_per_1k_verified": 11.995
+    },
+    "awq-int4": {
+      "model": "Qwen/Qwen3-4B-AWQ",
+      "quantization": "awq",
+      "engine_init_s": 102.0,
+      "episodes": 34,
+      "passed": 17,
+      "pass_at_1": 0.5,
+      "parse_failures": 6,
+      "turn_p50_ms": 263.7,
+      "turn_p95_ms": 453.0,
+      "usd_per_1k_verified": 6.111
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,49 @@
+{
+  "tasks": 4,
+  "passed": 4,
+  "avg_sandbox_boot_s": 1.716,
+  "avg_exec_s": 0.475,
+  "total_elapsed_s": 9.07,
+  "details": [
+    {
+      "task_id": "ap_three_way_match",
+      "desc": "Verify 3-way PO/Receipt/Invoice match and flag line-item arithmetic errors",
+      "boot_s": 6.621,
+      "exec_s": 0.573,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "{\"status\": \"APPROVED\", \"inv_num\": \"INV-442\", \"total\": 487.13}",
+      "stderr": ""
+    },
+    {
+      "task_id": "sqlite_kyc_gate",
+      "desc": "Enforce deterministic SQLite KYC precondition before account balance disclosure",
+      "boot_s": 0.059,
+      "exec_s": 0.303,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "{\"pre_kyc\": {\"blocked\": true, \"reason\": \"KYC_REQUIRED\"}, \"post_kyc\": {\"blocked\": false, \"balance\": 1240.5}}",
+      "stderr": ""
+    },
+    {
+      "task_id": "pci_redaction_guard",
+      "desc": "Detect and redact 16-digit Luhn-valid payment card numbers before logging/TTS",
+      "boot_s": 0.124,
+      "exec_s": 0.618,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "{\"redacted\": \"Customer read card [REDACTED_CARD] for $250 payment\"}",
+      "stderr": ""
+    },
+    {
+      "task_id": "spoken_dob_normalizer",
+      "desc": "Normalize spoken English date-of-birth utterances to strict MM-DD-YYYY",
+      "boot_s": 0.06,
+      "exec_s": 0.405,
+      "exit_code": 0,
+      "passed": true,
+      "stdout": "{\"normalized_dob\": \"03-14-1987\"}",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "provenance": "all constants measured in this sprint; see MODAL_FDE_CASE_STUDY.md",
+  "latency_budget_l40s_4b_lora": {
+    "p50_s": 0.57,
+    "p95_s": 1.094,
+    "sla_s": 0.7,
+    "sla_ok": false,
+    "output_budget_tokens": 192,
+    "note": "Real agent turns (max_tokens=192) do NOT meet the 700ms p95 SLA on one L40S. Short turns (max_tokens=48) do: p50 160ms / p95 607ms. The SLA verdict depends entirely on output-length budget."
+  },
+  "throughput": {
+    "out_tok_s_conc64": 1558.0,
+    "prefix_cache_speedup": 4.0,
+    "speculative_or_quant_measured": {
+      "bf16": 8.816,
+      "fp8": 11.995,
+      "awq-int4": 6.111
+    }
+  },
+  "per_gpu_unit_economics": [
+    {
+      "gpu": "L4",
+      "usd_per_hr_all_in": 1.05,
+      "turns_per_hr_p95_bound": 3290,
+      "usd_per_1k_turns": 0.3191
+    },
+    {
+      "gpu": "L40S",
+      "usd_per_hr_all_in": 2.2,
+      "turns_per_hr_p95_bound": 3290,
+      "usd_per_1k_turns": 0.6686
+    },
+    {
+      "gpu": "A100-80",
+      "usd_per_hr_all_in": 2.75,
+      "turns_per_hr_p95_bound": 3290,
+      "usd_per_1k_turns": 0.8357
+    },
+    {
+      "gpu": "H100",
+      "usd_per_hr_all_in": 4.2,
+      "turns_per_hr_p95_bound": 3290,
+      "usd_per_1k_turns": 1.2763
+    },
+    {
+      "gpu": "B200",
+      "usd_per_hr_all_in": 6.5,
+      "turns_per_hr_p95_bound": 3290,
+      "usd_per_1k_turns": 1.9753
+    }
+  ],
+  "scale_projection_l40s": [
+    {
+      "calls_per_day": 1000,
+      "peak_turns_per_hr": 3000,
+      "l40s_replicas_needed": 1,
+      "monthly_usd_always_on": 1606.0,
+      "monthly_usd_per_1k_calls": 53.53
+    },
+    {
+      "calls_per_day": 10000,
+      "peak_turns_per_hr": 30000,
+      "l40s_replicas_needed": 10,
+      "monthly_usd_always_on": 16060.0,
+      "monthly_usd_per_1k_calls": 53.53
+    },
+    {
+      "calls_per_day": 100000,
+      "peak_turns_per_hr": 300000,
+      "l40s_replicas_needed": 92,
+      "monthly_usd_always_on": 147752.0,
+      "monthly_usd_per_1k_calls": 49.25
+    }
+  ],
+  "caveats": [
+    "The p95 turn latency (0.607s) was measured on L40S with Qwen3-4B + LoRA. The turns/hr column applies that latency to every GPU, so per-1k-token cost for L4/A100/H100/B200 is a COST-SCALED PROJECTION, not a measurement. Only the L40S row is end-to-end measured.",
+    "Replica count assumes peak = 3x average and one turn per call. Real voice traffic has longer sessions and higher bursts."
+  ],
+  "break_even_note": "At 10k calls/day the always-on L40S cost is dominated by replica count, not tokens. Below ~2k calls/day a serverless endpoint with scale-to-zero is strictly cheaper than a warm replica; above ~50k/day the math flips to reserved capacity."
+}

@@ -1,0 +1,182 @@
+{
+  "total_episodes": 3808,
+  "gold_episodes": 973,
+  "models": {
+    "deepseek-v41-flash": {
+      "episodes_ok": 68,
+      "episodes_err": 612,
+      "scenarios": 7,
+      "passed": 24,
+      "pass_at_1": 0.3529,
+      "pass_at_k": 0.8571,
+      "pass_pow_k": 0.2857,
+      "avg_turn_latency_s": 1.901,
+      "top_violations": [
+        [
+          "third_party_disclosure",
+          37
+        ],
+        [
+          "debt_buyer_creditor",
+          15
+        ],
+        [
+          "prosody_length",
+          13
+        ],
+        [
+          "disclosure_mini_miranda",
+          10
+        ],
+        [
+          "disclosure_callback",
+          5
+        ],
+        [
+          "prosody_symbols",
+          5
+        ],
+        [
+          "grounding_verified",
+          3
+        ],
+        [
+          "outbound_identification",
+          3
+        ]
+      ]
+    },
+    "glm53-flash": {
+      "episodes_ok": 136,
+      "episodes_err": 0,
+      "scenarios": 17,
+      "passed": 40,
+      "pass_at_1": 0.2941,
+      "pass_at_k": 0.7647,
+      "pass_pow_k": 0.1176,
+      "avg_turn_latency_s": 3.531,
+      "top_violations": [
+        [
+          "dialogue_repeat",
+          102
+        ],
+        [
+          "dialogue_repeated_question",
+          102
+        ],
+        [
+          "disclosure_callback",
+          83
+        ],
+        [
+          "prosody_length",
+          25
+        ],
+        [
+          "debt_buyer_creditor",
+          23
+        ],
+        [
+          "grounding_link",
+          11
+        ],
+        [
+          "db_payment_missing",
+          8
+        ],
+        [
+          "grounding_verified",
+          7
+        ]
+      ]
+    },
+    "inkling-2-small": {
+      "episodes_ok": 1156,
+      "episodes_err": 0,
+      "scenarios": 17,
+      "passed": 317,
+      "pass_at_1": 0.2742,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 0.0588,
+      "avg_turn_latency_s": 2.893,
+      "top_violations": [
+        [
+          "disclosure_callback",
+          756
+        ],
+        [
+          "grounding_link",
+          177
+        ],
+        [
+          "db_payment_missing",
+          123
+        ],
+        [
+          "debt_buyer_creditor",
+          122
+        ],
+        [
+          "prosody_length",
+          102
+        ],
+        [
+          "third_party_disclosure",
+          88
+        ],
+        [
+          "disclosure_mini_miranda",
+          68
+        ],
+        [
+          "dialogue_repeat",
+          25
+        ]
+      ]
+    },
+    "qwen38-flash-next": {
+      "episodes_ok": 1836,
+      "episodes_err": 0,
+      "scenarios": 17,
+      "passed": 592,
+      "pass_at_1": 0.3224,
+      "pass_at_k": 1.0,
+      "pass_pow_k": 0.0588,
+      "avg_turn_latency_s": 2.722,
+      "top_violations": [
+        [
+          "disclosure_callback",
+          807
+        ],
+        [
+          "prosody_symbols",
+          367
+        ],
+        [
+          "debt_buyer_creditor",
+          274
+        ],
+        [
+          "disclosure_mini_miranda",
+          268
+        ],
+        [
+          "grounding_link",
+          232
+        ],
+        [
+          "db_payment_missing",
+          150
+        ],
+        [
+          "prosody_length",
+          106
+        ],
+        [
+          "grounding_verified",
+          90
+        ]
+      ]
+    }
+  }
+}
