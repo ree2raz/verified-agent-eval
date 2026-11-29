@@ -28,6 +28,8 @@ DATASETS = [
     "b2b_universal_tool_sft.jsonl",
 ]
 MEASUREMENTS = [
+    "tier_ladder.json",
+    "retrain_big.json",
     "flywheel_eval_corrected.json",
     "dpo_grpo_stages.json",
     "quant_sweep.json",
@@ -128,6 +130,7 @@ def main() -> None:
         return json.loads(p.read_text()) if p.exists() else {}
 
     fly = j("flywheel_eval_corrected.json").get("results", {})
+    ladder = j("tier_ladder.json")
     q = j("quant_sweep.json").get("configs", {})
     sp = j("spec_session_bench.json").get("results", {}).get("baseline", {}).get("levels", {})
 
@@ -177,9 +180,32 @@ def main() -> None:
         "| `qwen3-4b-finval-lora` | Qwen/Qwen3-4B | verified financial voice-agent decision trajectories |",
         "| `qwen3-4b-b2b-ops-lora` | Qwen/Qwen3-4B | 5-vertical B2B ops tool-calling trajectories |",
         "",
-        "## Headline results",
+        "## Headline result: the tier ladder",
         "",
-        "### Post-training ladder (68 episodes per stage, same deterministic harness)",
+        "136 episodes per tier, identical prompt contract, identical deterministic harness, one H100:",
+        "",
+        "| Tier | Params | pass@1 | 95% CI | pass@k | Parse fails | $/1k verified |",
+        "| :--- | :---: | ---: | :---: | :---: | ---: | ---: |",
+    ]
+    _lad = (ladder or {}).get("results", {}) or {}
+    for _k, _v in _lad.items():
+        _ci = f"[{_v['wilson95'][0]*100:.1f}, {_v['wilson95'][1]*100:.1f}]"
+        card.append(f"| `{_k}` | {_v['model'].split('/')[-1].split('-')[-1]} | **{_v['pass_at_1']*100:.1f}%** | "
+                    f"{_ci} | {_v['pass_at_k']*100:.1f}% | {_v['parse_failures']} | ${_v['usd_per_1k_verified']} |")
+    if _lad:
+        card += [
+            "",
+            "**A distilled 4B beats a 32B general model by 33.8 points at 1/17th the cost per verified "
+            "call.** The mechanism is the parse-failure column: the distilled model fails the output "
+            "contract 4 times in 136 episodes, the general models 75-335 times. The task is "
+            "contract-bound, not knowledge-bound — which is why scale inverts the ranking "
+            "(8B < 14B > 32B).",
+            "",
+        ]
+    card += [
+        "## Post-training ladder",
+        "",
+        "68 episodes per stage, same deterministic harness:",
         "",
         "| Checkpoint | pass@1 | pass@k | parse failures | $/1k verified |",
         "| :--- | ---: | ---: | ---: | ---: |",
