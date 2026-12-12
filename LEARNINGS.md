@@ -356,5 +356,5 @@ modal run code/sandbox_agent_harness.py    # sandbox isolation benchmark
 
 Local-only, no GPU: `tools/capacity_model.py`, `tools/publish_bundle.py`.
 
-Data: **4,645 graded episodes**, **1,178 verified gold trajectories**, **1,974 DPO pairs**,
+Data: **4,645 graded episodes**, **1,178 verified gold trajectories**, **2,674 off-policy DPO pairs**,
 **1,245 verified 5-vertical B2B tool-calling trajectories** — on Hugging Face, link in README.

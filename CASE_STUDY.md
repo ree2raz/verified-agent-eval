@@ -15,7 +15,7 @@ Everything here was executed on Modal serverless GPUs. Reproducible scripts:
 | :--- | :---: | :--- |
 | Graded multi-turn episodes | 4,645 rows | Deterministic eval at scale |
 | Verified 100%-compliant gold trajectories | 1,178 | Rejection-sampled supervision |
-| Matched pass-vs-fail preference pairs | 1,974 | DPO-ready preference data |
+| Matched pass-vs-fail preference pairs | 2,674 | Non-empty off-policy DPO pairs; not on-policy preference data |
 | Verified 5-vertical B2B tool trajectories | 1,245 | Cross-industry tool-calling corpus |
 | LoRA adapters (SFT x2 tenants, DPO, GRPO) | ~50 MB each | Portable post-training output |
 | RBAC MCP server + CI suite | 5/5 tests | Production tool surface |

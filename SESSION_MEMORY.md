@@ -128,8 +128,9 @@ model-capability issue. That ratio is the actual job.
 
 ## 4. Things that are true but not obvious
 
-- **`finval_dpo_pairs.jsonl` is legacy/broken** (empty `content` fields). Use
-  `contract.build_preference_pairs_from_episodes()` instead.
+- **`finval_dpo_pairs.jsonl` was repaired on 2026-12-12.** The legacy export contained empty
+  `content` fields. It was regenerated with `contract.build_preference_pairs_from_episodes()` into
+  2,674 non-empty **off-policy** pairs. Do not describe or use them as on-policy preferences.
 - **`flywheel_4stage.json` does not exist** — that run crashed before writing it. The 4-way eval
   lives in `flywheel_eval_corrected.json`; DPO/GRPO stage metrics in `dpo_grpo_stages.json`.
 - **Data saturates around ~1,000 gold trajectories.** 973 → 1,178 gold did not improve
